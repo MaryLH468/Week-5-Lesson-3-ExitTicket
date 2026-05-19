@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VCE VM Exit Ticket - Jasmine Lesson 3</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            teal: { light: '#e0f2f1', mid: '#4db6ac', deep: '#00796b', dark: '#004d40' },
+            amber: { light: '#fff8e1', mid: '#ffca28', warm: '#f9a825' },
+            calm: { bg: '#f5fafa', card: '#ffffff', text: '#263238', muted: '#546e7a' }
+          },
+          fontFamily: { body: ['Nunito', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Nunito', sans-serif; }
+    .fade-in { animation: fadeIn 0.5s ease forwards; opacity: 0; }
+    @keyframes fadeIn { to { opacity: 1; } }
+    .choice-btn { transition: all 0.2s ease; }
+    .choice-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .choice-btn:focus-visible { outline: 3px solid #4db6ac; outline-offset: 3px; }
+    .choice-btn.selected { background: #e0f2f1; border-color: #00796b; }
+    .choice-btn.correct { background: #e0f2f1; border-color: #00796b; }
+    .choice-btn.incorrect { background: #fff8e1; border-color: #f9a825; }
+    .tts-btn:focus-visible { outline: 3px solid #4db6ac; outline-offset: 3px; }
+    input:focus-visible { outline: 3px solid #4db6ac; outline-offset: 2px; }
+    .progress-fill { transition: width 0.5s ease; }
+    body { box-sizing: border-box; }
+  </style>
+ </head>
+ <body class="h-full bg-calm-bg">
+  <div id="app-wrapper" class="h-full w-full overflow-auto">
+
+   <!-- Progress Bar -->
+   <div class="sticky top-0 z-10 bg-white/90 backdrop-blur border-b border-teal-light px-4 py-3" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progress through exit ticket">
+    <div class="max-w-2xl mx-auto">
+     <div class="flex items-center justify-between mb-1">
+      <span id="progress-label" class="text-sm font-semibold text-calm-muted">Question 1 of 3</span>
+      <button onclick="toggleTTS()" class="tts-btn flex items-center gap-1.5 text-sm font-semibold text-teal-deep hover:text-teal-dark px-3 py-1.5 rounded-lg hover:bg-teal-light" aria-label="Toggle text to speech" title="Toggle read aloud">
+       <i data-lucide="volume-2" style="width:18px;height:18px"></i>
+       <span id="tts-label">Read Aloud</span>
+      </button>
+     </div>
+     <div class="w-full bg-teal-light rounded-full h-2.5">
+      <div id="progress-bar" class="progress-fill bg-teal-mid rounded-full h-2.5" style="width:0%"></div>
+     </div>
+    </div>
+   </div>
+
+   <main class="max-w-2xl mx-auto px-4 py-6 pb-20">
+
+    <!-- Intro -->
+    <div id="intro-section" class="fade-in mb-8 text-center">
+     <h1 class="text-3xl font-extrabold text-teal-dark mb-3">Verbal Communication Check-In</h1>
+     <p class="text-lg text-calm-muted leading-relaxed max-w-lg mx-auto">No rush, no marks — just a quick reflection on today's learning. Take your time. 💚</p>
+     <button id="start-btn" class="mt-5 inline-flex items-center gap-2 bg-teal-deep text-white font-bold text-lg px-8 py-3.5 rounded-xl hover:bg-teal-dark transition-colors cursor-pointer">
+      Let's Go <i data-lucide="arrow-right" style="width:20px;height:20px"></i>
+     </button>
+    </div>
+
+    <!-- Question 1: Multiple Choice -->
+    <section id="q1" class="hidden fade-in" aria-labelledby="q1-heading">
+     <div class="bg-white rounded-2xl border border-teal-light p-6 shadow-sm">
+      <div class="flex items-start justify-between mb-1">
+       <span class="text-xs font-bold uppercase tracking-wider text-teal-mid">Question 1</span>
+       <button onclick="speakText(q1Text)" class="tts-btn p-1.5 rounded-lg hover:bg-teal-light text-teal-deep" aria-label="Read question 1 aloud"><i data-lucide="volume-2" style="width:18px;height:18px"></i></button>
+      </div>
+      <h2 id="q1-heading" class="text-xl font-bold text-calm-text mb-4">What skill is Jasmine showing?</h2>
+      <div class="p-4 bg-amber-light rounded-xl border border-amber-mid/30 mb-5">
+       <p class="text-calm-text italic font-semibold">"I can see how frustrating that must feel."</p>
+      </div>
+      <p class="text-calm-muted mb-4">What communication skill does this show?</p>
+      <div class="space-y-3" role="radiogroup" aria-label="Answer choices">
+       <button onclick="selectMC('A',this)" class="choice-btn mc-btn w-full text-left px-5 py-3.5 rounded-xl border-2 border-gray-200 bg-white font-semibold text-calm-text text-base flex items-start gap-3" role="radio" aria-checked="false">
+        <span class="shrink-0 w-8 h-8 rounded-full bg-teal-light flex items-center justify-center text-teal-deep font-bold text-sm">A</span>
+        <span>Clarifying</span>
+       </button>
+       <button onclick="selectMC('B',this)" class="choice-btn mc-btn w-full text-left px-5 py-3.5 rounded-xl border-2 border-gray-200 bg-white font-semibold text-calm-text text-base flex items-start gap-3" role="radio" aria-checked="false">
+        <span class="shrink-0 w-8 h-8 rounded-full bg-teal-light flex items-center justify-center text-teal-deep font-bold text-sm">B</span>
+        <span>Summarising</span>
+       </button>
+       <button onclick="selectMC('C',this)" class="choice-btn mc-btn w-full text-left px-5 py-3.5 rounded-xl border-2 border-gray-200 bg-white font-semibold text-calm-text text-base flex items-start gap-3" role="radio" aria-checked="false">
+        <span class="shrink-0 w-8 h-8 rounded-full bg-teal-light flex items-center justify-center text-teal-deep font-bold text-sm">C</span>
+        <span>Paraphrasing</span>
+       </button>
+       <button onclick="selectMC('D',this)" class="choice-btn mc-btn w-full text-left px-5 py-3.5 rounded-xl border-2 border-gray-200 bg-white font-semibold text-calm-text text-base flex items-start gap-3" role="radio" aria-checked="false">
+        <span class="shrink-0 w-8 h-8 rounded-full bg-teal-light flex items-center justify-center text-teal-deep font-bold text-sm">D</span>
+        <span>Handing over</span>
+       </button>
+      </div>
+      <div id="q1-feedback" class="mt-4 hidden p-4 rounded-xl text-base font-semibold"></div>
+      <div class="flex justify-end mt-4">
+       <button id="q1-next" onclick="goTo(2)" class="hidden items-center gap-2 bg-teal-deep text-white font-bold px-6 py-3 rounded-xl hover:bg-teal-dark transition-colors">
+        Next <i data-lucide="arrow-right" style="width:18px;height:18px"></i>
+       </button>
+      </div>
+     </div>
+    </section>
+
+    <!-- Question 2: True or False -->
+    <section id="q2" class="hidden fade-in" aria-labelledby="q2-heading">
+     <div class="bg-white rounded-2xl border border-teal-light p-6 shadow-sm">
+      <div class="flex items-start justify-between mb-1">
+       <span class="text-xs font-bold uppercase tracking-wider text-teal-mid">Question 2</span>
+       <button onclick="speakText(q2Text)" class="tts-btn p-1.5 rounded-lg hover:bg-teal-light text-teal-deep" aria-label="Read question 2 aloud"><i data-lucide="volume-2" style="width:18px;height:18px"></i></button>
+      </div>
+      <h2 id="q2-heading" class="text-xl font-bold text-calm-text mb-4">True or False?</h2>
+      <div class="p-5 bg-amber-light rounded-xl border border-amber-mid/30 mb-6">
+       <p class="text-calm-text font-semibold text-lg">"A professional handover means leaving the parent to find the right person themselves."</p>
+      </div>
+      <div class="flex gap-4 justify-center" role="radiogroup" aria-label="True or false">
+       <button onclick="selectTF('true', this)" class="choice-btn tf-btn flex-1 py-4 rounded-xl border-2 border-gray-200 bg-white font-bold text-calm-text text-xl" role="radio" aria-checked="false">
+        True
+       </button>
+       <button onclick="selectTF('false', this)" class="choice-btn tf-btn flex-1 py-4 rounded-xl border-2 border-gray-200 bg-white font-bold text-calm-text text-xl" role="radio" aria-checked="false">
+        False
+       </button>
+      </div>
+      <div id="q2-feedback" class="mt-4 hidden p-4 rounded-xl text-base font-semibold"></div>
+      <div class="flex justify-end mt-4">
+       <button id="q2-next" onclick="goTo(3)" class="hidden items-center gap-2 bg-teal-deep text-white font-bold px-6 py-3 rounded-xl hover:bg-teal-dark transition-colors">
+        Next <i data-lucide="arrow-right" style="width:18px;height:18px"></i>
+       </button>
+      </div>
+     </div>
+    </section>
+
+    <!-- Question 3: Fill in the blanks -->
+    <section id="q3" class="hidden fade-in" aria-labelledby="q3-heading">
+     <div class="bg-white rounded-2xl border border-teal-light p-6 shadow-sm">
+      <div class="flex items-start justify-between mb-1">
+       <span class="text-xs font-bold uppercase tracking-wider text-teal-mid">Question 3</span>
+       <button onclick="speakText(q3Text)" class="tts-btn p-1.5 rounded-lg hover:bg-teal-light text-teal-deep" aria-label="Read question 3 aloud"><i data-lucide="volume-2" style="width:18px;height:18px"></i></button>
+      </div>
+      <h2 id="q3-heading" class="text-xl font-bold text-calm-text mb-2">Fill in the blanks</h2>
+      <p class="text-calm-muted mb-5">Complete the sentence below:</p>
+      <div class="p-5 bg-calm-bg rounded-xl border border-gray-100 text-lg text-calm-text leading-loose">
+       "A clear handover names
+       <span class="inline-flex items-center mx-1">
+        <label for="blank1" class="sr-only">First blank - who</label>
+        <input id="blank1" type="text" class="border-b-2 border-teal-mid bg-transparent text-center font-bold text-teal-deep text-lg w-24 px-1 py-0.5 placeholder:text-gray-400 placeholder:font-normal" placeholder="..." autocomplete="off">
+       </span>
+       will follow up,
+       <span class="inline-flex items-center mx-1">
+        <label for="blank2" class="sr-only">Second blank - what</label>
+        <input id="blank2" type="text" class="border-b-2 border-teal-mid bg-transparent text-center font-bold text-teal-deep text-lg w-24 px-1 py-0.5 placeholder:text-gray-400 placeholder:font-normal" placeholder="..." autocomplete="off">
+       </span>
+       they will be told, and
+       <span class="inline-flex items-center mx-1">
+        <label for="blank3" class="sr-only">Third blank - when</label>
+        <input id="blank3" type="text" class="border-b-2 border-teal-mid bg-transparent text-center font-bold text-teal-deep text-lg w-24 px-1 py-0.5 placeholder:text-gray-400 placeholder:font-normal" placeholder="..." autocomplete="off">
+       </span>."
+      </div>
+      <p class="text-sm text-calm-muted mt-3">Hint: Think about the three things Jasmine told Mrs Taylor at the end of their conversation.</p>
+      <div id="q3-feedback" class="mt-4 hidden p-4 rounded-xl text-base font-semibold"></div>
+      <div class="flex justify-between items-center mt-4">
+       <button onclick="checkBlanks()" id="q3-check" class="inline-flex items-center gap-2 bg-teal-deep text-white font-bold px-6 py-3 rounded-xl hover:bg-teal-dark transition-colors">
+        <i data-lucide="check" style="width:18px;height:18px"></i> Check
+       </button>
+       <button id="q3-next" onclick="goTo(4)" class="hidden items-center gap-2 bg-teal-deep text-white font-bold px-6 py-3 rounded-xl hover:bg-teal-dark transition-colors">
+        Finish <i data-lucide="arrow-right" style="width:18px;height:18px"></i>
+       </button>
+      </div>
+     </div>
+    </section>
+
+    <!-- Completion -->
+    <section id="complete" class="hidden fade-in text-center py-10">
+     <div class="bg-white rounded-2xl border border-teal-light p-8 shadow-sm">
+      <div class="text-5xl mb-4">🎉</div>
+      <h2 class="text-2xl font-extrabold text-teal-dark mb-3">You're all done!</h2>
+      <p class="text-lg text-calm-muted mb-2">Nice work reflecting on today's learning about verbal communication and handover.</p>
+      <p class="text-calm-muted mb-6">No marks — this was just for you to check in with where you are at. 💚</p>
+      <div id="summary" class="text-left bg-calm-bg rounded-xl p-5 border border-gray-100 mb-6"></div>
+      <button onclick="resetAll()" class="inline-flex items-center gap-2 text-teal-deep font-bold hover:text-teal-dark transition-colors">
+       <i data-lucide="rotate-ccw" style="width:18px;height:18px"></i> Start again
+      </button>
+     </div>
+    </section>
+
+   </main>
+  </div>
+
+  <script>
+    // State
+    let ttsEnabled = false;
+    let mcAnswer = null;
+    let tfAnswer = null;
+    let blanksCorrect = false;
+
+    const accepted1 = ['who'];
+    const accepted2 = ['what'];
+    const accepted3 = ['when'];
+
+    // TTS
+    const q1Text = "What skill is Jasmine showing? Jasmine says: I can see how frustrating that must feel. Option A: Clarifying. Option B: Summarising. Option C: Paraphrasing. Option D: Handing over.";
+    const q2Text = "True or false? A professional handover means leaving the parent to find the right person themselves.";
+    const q3Text = "Fill in the blanks. A clear handover names blank will follow up, blank they will be told, and blank.";
+
+    function startTicket() {
+      document.getElementById('intro-section').classList.add('hidden');
+      goTo(1);
+    }
+
+    function toggleTTS() {
+      ttsEnabled = !ttsEnabled;
+      document.getElementById('tts-label').textContent = ttsEnabled ? 'Read Aloud: On' : 'Read Aloud';
+      if (ttsEnabled && window.speechSynthesis) {
+        speakText('Text to speech is now on. Tap the speaker icon on any question to hear it read aloud.');
+      } else if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakText(text) {
+      if (!window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = 0.9; u.pitch = 1;
+      window.speechSynthesis.speak(u);
+    }
+
+    function autoSpeak(text) { if (ttsEnabled) speakText(text); }
+
+    function goTo(q) {
+      ['q1','q2','q3','complete'].forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.add('hidden');
+        el.classList.remove('fade-in');
+      });
+      const targetId = q <= 3 ? 'q' + q : 'complete';
+      const target = document.getElementById(targetId);
+      target.classList.remove('hidden');
+      void target.offsetWidth;
+      target.classList.add('fade-in');
+
+      const pct = q <= 3 ? ((q - 1) / 3) * 100 : 100;
+      document.getElementById('progress-bar').style.width = pct + '%';
+      document.getElementById('progress-label').textContent = q <= 3 ? 'Question ' + q + ' of 3' : 'Complete!';
+      document.querySelector('[role="progressbar"]').setAttribute('aria-valuenow', Math.round(pct));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+      if (q === 4) showSummary();
+    }
+
+    // Q1 Multiple Choice
+    function selectMC(letter, btn) {
+      if (mcAnswer) return;
+      mcAnswer = letter;
+      document.querySelectorAll('.mc-btn').forEach(b => { b.classList.remove('selected'); b.setAttribute('aria-checked','false'); });
+      btn.classList.add('selected');
+      btn.setAttribute('aria-checked','true');
+
+      const fb = document.getElementById('q1-feedback');
+      const all = document.querySelectorAll('.mc-btn');
+
+      if (letter === 'C') {
+        btn.classList.add('correct');
+        fb.className = 'mt-4 p-4 rounded-xl text-base font-semibold bg-teal-light text-teal-deep';
+        fb.innerHTML = 'Correct! Jasmine is paraphrasing - she puts Mrs Taylor\'s frustration back in her own words to show she has heard it. She does not repeat the exact words and she does not jump straight to solving the problem.';
+        fb.classList.remove('hidden');
+        autoSpeak("Correct!");
+      } else {
+        btn.classList.add('incorrect');
+        fb.className = 'mt-4 p-4 rounded-xl text-base font-semibold bg-amber-light text-amber-warm';
+        fb.innerHTML = 'Not quite. The correct answer is <strong>C: Paraphrasing</strong>. Jasmine is putting Mrs Taylor\'s concern back in her own words to show she has heard it - that is paraphrasing.';
+        fb.classList.remove('hidden');
+        all[2].classList.add('correct');
+      }
+      const next = document.getElementById('q1-next');
+      next.classList.remove('hidden');
+      next.classList.add('inline-flex');
+      lucide.createIcons();
+    }
+
+    // Q2 True or False
+    function selectTF(value, btn) {
+      if (tfAnswer) return;
+      tfAnswer = value;
+      document.querySelectorAll('.tf-btn').forEach(b => { b.classList.remove('selected'); b.setAttribute('aria-checked','false'); });
+      btn.classList.add('selected');
+      btn.setAttribute('aria-checked','true');
+
+      const fb = document.getElementById('q2-feedback');
+
+      if (value === 'false') {
+        btn.classList.add('correct');
+        fb.className = 'mt-4 p-4 rounded-xl text-base font-semibold bg-teal-light text-teal-deep';
+        fb.innerHTML = 'Correct! A professional handover is the opposite of leaving someone to find help on their own. Jasmine names who will follow up, what they will be told, and when. That is what makes it professional.';
+        fb.classList.remove('hidden');
+        autoSpeak("Correct! False is right.");
+      } else {
+        btn.classList.add('incorrect');
+        fb.className = 'mt-4 p-4 rounded-xl text-base font-semibold bg-amber-light text-amber-warm';
+        fb.innerHTML = 'The correct answer is <strong>False</strong>. A professional handover means the worker takes responsibility for making sure the right person is informed - the parent should never have to find help themselves.';
+        fb.classList.remove('hidden');
+        document.querySelectorAll('.tf-btn')[1].classList.add('correct');
+      }
+      const next = document.getElementById('q2-next');
+      next.classList.remove('hidden');
+      next.classList.add('inline-flex');
+      lucide.createIcons();
+    }
+
+    // Q3 Fill in the blanks
+    function checkBlanks() {
+      const v1 = document.getElementById('blank1').value.trim().toLowerCase();
+      const v2 = document.getElementById('blank2').value.trim().toLowerCase();
+      const v3 = document.getElementById('blank3').value.trim().toLowerCase();
+      const fb = document.getElementById('q3-feedback');
+
+      if (!v1 || !v2 || !v3) {
+        fb.className = 'p-4 rounded-xl text-base font-semibold bg-amber-light text-amber-warm';
+        fb.textContent = 'Please fill in all three gaps before checking.';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      const ok1 = accepted1.some(a => v1.includes(a));
+      const ok2 = accepted2.some(a => v2.includes(a));
+      const ok3 = accepted3.some(a => v3.includes(a));
+      blanksCorrect = ok1 && ok2 && ok3;
+
+      if (blanksCorrect) {
+        fb.className = 'p-4 rounded-xl text-base font-semibold bg-teal-light text-teal-deep';
+        fb.innerHTML = 'That\'s right! A clear handover names <strong>who</strong> will follow up, <strong>what</strong> they will be told, and <strong>when</strong>. Jasmine does all three at the end of her conversation with Mrs Taylor.';
+        fb.classList.remove('hidden');
+        document.getElementById('q3-check').classList.add('hidden');
+        autoSpeak("That's right!");
+      } else {
+        fb.className = 'p-4 rounded-xl text-base font-semibold bg-amber-light text-amber-warm';
+        let hint = 'Good try! ';
+        if (!ok1) hint += 'First gap: think about the person. ';
+        if (!ok2) hint += 'Second gap: think about the information. ';
+        if (!ok3) hint += 'Third gap: think about the timing. ';
+        fb.innerHTML = hint + '<br><br>The answers are <strong>who</strong>, <strong>what</strong>, and <strong>when</strong>.';
+        fb.classList.remove('hidden');
+      }
+      const next = document.getElementById('q3-next');
+      next.classList.remove('hidden');
+      next.classList.add('inline-flex');
+      lucide.createIcons();
+    }
+
+    // Summary
+    function showSummary() {
+      const s = document.getElementById('summary');
+      let html = '<h3 class="font-bold text-teal-dark mb-3 text-lg">Your responses</h3>';
+
+      const q1ok = mcAnswer === 'C';
+      html += '<div class="mb-3"><p class="font-semibold text-calm-text mb-1">Q1 — Multiple Choice</p>';
+      html += '<p class="text-sm ' + (q1ok ? 'text-teal-deep' : 'text-amber-warm') + ' ml-2">' + (q1ok ? '✓' : '✗') + ' You chose ' + (mcAnswer || 'none') + (!q1ok ? ' (answer: C - Paraphrasing)' : '') + '</p></div>';
+
+      const q2ok = tfAnswer === 'false';
+      html += '<div class="mb-3"><p class="font-semibold text-calm-text mb-1">Q2 — True or False</p>';
+      html += '<p class="text-sm ' + (q2ok ? 'text-teal-deep' : 'text-amber-warm') + ' ml-2">' + (q2ok ? '✓' : '✗') + ' You chose ' + (tfAnswer || 'none') + (!q2ok ? ' (answer: False)' : '') + '</p></div>';
+
+      const v1 = document.getElementById('blank1').value.trim() || '(empty)';
+      const v2 = document.getElementById('blank2').value.trim() || '(empty)';
+      const v3 = document.getElementById('blank3').value.trim() || '(empty)';
+      html += '<div class="mb-1"><p class="font-semibold text-calm-text mb-1">Q3 — Fill in the Blanks</p>';
+      html += '<p class="text-sm ' + (blanksCorrect ? 'text-teal-deep' : 'text-amber-warm') + ' ml-2">' + (blanksCorrect ? '✓' : '✗') + ' You wrote: "' + v1 + ' / ' + v2 + ' / ' + v3 + '"' + (!blanksCorrect ? ' (answers: who / what / when)' : '') + '</p></div>';
+
+      s.innerHTML = html;
+      autoSpeak("You're all done! Nice work today.");
+    }
+
+    // Reset
+    function resetAll() {
+      mcAnswer = null; tfAnswer = null; blanksCorrect = false;
+      document.getElementById('blank1').value = '';
+      document.getElementById('blank2').value = '';
+      document.getElementById('blank3').value = '';
+
+      document.querySelectorAll('.mc-btn').forEach(b => { b.classList.remove('selected','correct','incorrect'); b.setAttribute('aria-checked','false'); });
+      document.getElementById('q1-feedback').classList.add('hidden');
+      const q1n = document.getElementById('q1-next'); q1n.classList.add('hidden'); q1n.classList.remove('inline-flex');
+
+      document.querySelectorAll('.tf-btn').forEach(b => { b.classList.remove('selected','correct','incorrect'); b.setAttribute('aria-checked','false'); });
+      document.getElementById('q2-feedback').classList.add('hidden');
+      const q2n = document.getElementById('q2-next'); q2n.classList.add('hidden'); q2n.classList.remove('inline-flex');
+
+      document.getElementById('q3-feedback').classList.add('hidden');
+      document.getElementById('q3-check').classList.remove('hidden');
+      const q3n = document.getElementById('q3-next'); q3n.classList.add('hidden'); q3n.classList.remove('inline-flex');
+
+      ['q1','q2','q3','complete'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      document.getElementById('intro-section').classList.remove('hidden');
+      document.getElementById('progress-bar').style.width = '0%';
+      document.getElementById('progress-label').textContent = 'Question 1 of 3';
+      window.scrollTo({ top: 0 });
+    }
+
+    // Init
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('start-btn').addEventListener('click', startTicket);
+      document.getElementById('blank1').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') { e.preventDefault(); document.getElementById('blank2').focus(); }
+      });
+      document.getElementById('blank2').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') { e.preventDefault(); document.getElementById('blank3').focus(); }
+      });
+      document.getElementById('blank3').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') { e.preventDefault(); checkBlanks(); }
+      });
+      lucide.createIcons();
+    });
+  </script>
+ </body>
+</html>
